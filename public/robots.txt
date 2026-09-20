@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.tenutamontincello.it/sitemap-index.xml
+Sitemap: https://tenutamontincello.it/sitemap-index.xml

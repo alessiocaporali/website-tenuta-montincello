@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { routes } from './src/i18n/ui';
 
-const SITE = 'https://www.tenutamontincello.it';
+const SITE = 'https://tenutamontincello.it';
 
 // IT and EN pages use independently translated slugs (e.g. /regolamento vs
 // /en/rules), so @astrojs/sitemap's built-in path-matching i18n option can't

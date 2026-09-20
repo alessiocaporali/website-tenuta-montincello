@@ -61,7 +61,7 @@ const lodgingSchema = {
 	'@type': 'LodgingBusiness',
 	name: 'Tenuta Montincello',
 	alternateName: 'Tenuta Montincello di Disanti Anna Maria',
-	url: 'https://www.tenutamontincello.it',
+	url: new URL('/', Astro.site).toString(),
 	logo: new URL(favicon180.src, Astro.site).toString(),
 	description:
 		'Tenuta Montincello offre case vacanza immerse in un uliveto a Vieste, nel Parco Nazionale del Gargano, a 900 metri dalla Baia di Scialmarino.',
