@@ -29,37 +29,12 @@ import planBilocale24 from '../../assets/images/plan-bilocale-2-4.jpg';
 import planBilocale5 from '../../assets/images/plan-bilocale-5.jpg';
 import planTrilocale4 from '../../assets/images/plan-trilocale-4.jpg';
 import planTrilocale5 from '../../assets/images/plan-trilocale-5.jpg';
-import bilocale24_1 from '../../assets/images/apartment-bilocale-2-4.jpg';
-import bilocale24_2 from '../../assets/images/apartment-bilocale-2-4-2.jpg';
-import bilocale24_3 from '../../assets/images/apartment-bilocale-2-4-3.jpg';
-import bilocale24_4 from '../../assets/images/apartment-bilocale-2-4-4.jpg';
-import bilocale24_5 from '../../assets/images/apartment-bilocale-2-4-5.jpg';
-import bilocale24_6 from '../../assets/images/apartment-bilocale-2-4-6.jpg';
-import bilocale24_7 from '../../assets/images/apartment-bilocale-2-4-7.jpg';
-import bilocale24_8 from '../../assets/images/apartment-bilocale-2-4-8.jpg';
-import bilocale5_1 from '../../assets/images/bilo5/bilo5_0.jpg';
-import bilocale5_2 from '../../assets/images/bilo5/bilo5_1.jpeg';
-import bilocale5_3 from '../../assets/images/bilo5/bilo5_2.jpeg';
-import bilocale5_4 from '../../assets/images/bilo5/bilo5_3.jpeg';
-import bilocale5_5 from '../../assets/images/bilo5/bilo5_4.jpeg';
-import bilocale5_6 from '../../assets/images/bilo5/bilo5_5.jpg';
-import bilocale5_7 from '../../assets/images/bilo5/bilo5_6.jpeg';
-import trilocale4_1 from '../../assets/images/apartment-trilocale-4.jpg';
-import trilocale4_2 from '../../assets/images/apartment-trilocale-4-2.jpg';
-import trilocale4_3 from '../../assets/images/apartment-trilocale-4-3.jpg';
-import trilocale4_4 from '../../assets/images/apartment-trilocale-4-4.jpg';
-import trilocale4_5 from '../../assets/images/apartment-trilocale-4-5.jpg';
-import trilocale4_6 from '../../assets/images/apartment-trilocale-4-6.jpg';
-import trilocale4_7 from '../../assets/images/apartment-trilocale-4-7.jpg';
-import trilocale4_8 from '../../assets/images/apartment-trilocale-4-8.jpg';
-import trilocale5_1 from '../../assets/images/trilo5/trilo5_1.jpeg';
-import trilocale5_2 from '../../assets/images/trilo5/trilo5_2.jpeg';
-import trilocale5_3 from '../../assets/images/trilo5/trilo5_3.jpeg';
-import trilocale5_4 from '../../assets/images/trilo5/trilo5_4.jpeg';
-import trilocale5_5 from '../../assets/images/trilo5/trilo5_5.jpeg';
-import trilocale5_6 from '../../assets/images/trilo5/trilo5_6.jpg';
-import trilocale5_7 from '../../assets/images/trilo5/trilo5_7.jpeg';
-import trilocale5_8 from '../../assets/images/trilo5/trilo5_8.jpeg';
+import {
+	bilocale24Photos,
+	bilocale5Photos,
+	trilocale4Photos,
+	trilocale5Photos,
+} from '../../data/photos';
 
 function buildGallery(title: string, images: ImageMetadata[], plan: ImageMetadata) {
 	return [
@@ -68,54 +43,42 @@ function buildGallery(title: string, images: ImageMetadata[], plan: ImageMetadat
 	];
 }
 
+// buildGallery appends the floor plan, so the viewer holds one more
+// item than there are photos.
+const galleryNote = (photos: ImageMetadata[]) => `${photos.length + 1} photos`;
+
 const apartments = [
 	{
 		title: 'Two-Room Apartment, 2-4 guests',
 		rooms: ['Veranda', 'Living room with kitchenette and sofa bed (two single beds)', 'Master bedroom', 'Bathroom'],
-		photoNote: '9 photos',
+		photoNote: galleryNote(bilocale24Photos),
 		planIcon: planBilocale24,
 		planIconAlt: 'Floor plan, Two-Room Apartment 2-4 guests',
-		gallery: buildGallery(
-			'Two-Room Apartment, 2-4 guests',
-			[bilocale24_1, bilocale24_2, bilocale24_3, bilocale24_4, bilocale24_5, bilocale24_6, bilocale24_7, bilocale24_8],
-			planBilocale24,
-		),
+		gallery: buildGallery('Two-Room Apartment, 2-4 guests', bilocale24Photos, planBilocale24),
 	},
 	{
 		title: 'Two-Room Apartment, 5 guests',
 		rooms: ['Veranda', 'Living room with kitchenette and sofa bed (two single beds)', 'Bedroom with double and single bed', 'Bathroom'],
-		photoNote: '8 photos',
+		photoNote: galleryNote(bilocale5Photos),
 		planIcon: planBilocale5,
 		planIconAlt: 'Floor plan, Two-Room Apartment 5 guests',
-		gallery: buildGallery(
-			'Two-Room Apartment, 5 guests',
-			[bilocale5_1, bilocale5_2, bilocale5_3, bilocale5_4, bilocale5_5, bilocale5_6, bilocale5_7],
-			planBilocale5,
-		),
+		gallery: buildGallery('Two-Room Apartment, 5 guests', bilocale5Photos, planBilocale5),
 	},
 	{
 		title: 'Three-Room Apartment, 4 guests',
 		rooms: ['Veranda', 'Living room with kitchenette', 'Master bedroom', 'Twin bedroom', 'Bathroom'],
-		photoNote: '9 photos',
+		photoNote: galleryNote(trilocale4Photos),
 		planIcon: planTrilocale4,
 		planIconAlt: 'Floor plan, Three-Room Apartment 4 guests',
-		gallery: buildGallery(
-			'Three-Room Apartment, 4 guests',
-			[trilocale4_1, trilocale4_2, trilocale4_3, trilocale4_4, trilocale4_5, trilocale4_6, trilocale4_7, trilocale4_8],
-			planTrilocale4,
-		),
+		gallery: buildGallery('Three-Room Apartment, 4 guests', trilocale4Photos, planTrilocale4),
 	},
 	{
 		title: 'Three-Room Apartment, 5 guests',
 		rooms: ['Veranda', 'Living room with kitchenette', 'Master bedroom', 'Bedroom with single bed and sofa bed (two single beds)', 'Bathroom'],
-		photoNote: '9 photos',
+		photoNote: galleryNote(trilocale5Photos),
 		planIcon: planTrilocale5,
 		planIconAlt: 'Floor plan, Three-Room Apartment 5 guests',
-		gallery: buildGallery(
-			'Three-Room Apartment, 5 guests',
-			[trilocale5_1, trilocale5_2, trilocale5_3, trilocale5_4, trilocale5_5, trilocale5_6, trilocale5_7, trilocale5_8],
-			planTrilocale5,
-		),
+		gallery: buildGallery('Three-Room Apartment, 5 guests', trilocale5Photos, planTrilocale5),
 	},
 ];
 
@@ -252,6 +215,8 @@ const priceRows = [
 		title="Contact"
 		addressLabel="Address"
 		mapEmbedTitle="Map of Tenuta Montincello"
+		mapLoadLabel="Show the map"
+		mapNotice="Loading the map sets Google Maps cookies."
 		mapUrl="https://www.google.com/maps/place/Tenuta+Montincello/@41.9084405,16.1097578,17z/data=!4m24!1m12!3m11!1s0x1337c8141669d605:0x7cf28d14d9661ac4!2sTenuta+Montincello!5m4!1s2026-10-30!2i3!4m1!1i2!8m2!3d41.9084365!4d16.1123327!16s%2Fg%2F1td8n18m!3m10!1s0x1337c8141669d605:0x7cf28d14d9661ac4!5m4!1s2026-10-30!2i3!4m1!1i2!8m2!3d41.9084365!4d16.1123327!16s%2Fg%2F1td8n18m!5m1!1e2?entry=ttu&g_ep=EgoyMDI2MDgwNS4xIKXMDSoASAFQAw%3D%3D"
 	/>
 </BaseLayout>

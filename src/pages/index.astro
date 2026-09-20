@@ -29,37 +29,12 @@ import planBilocale24 from '../assets/images/plan-bilocale-2-4.jpg';
 import planBilocale5 from '../assets/images/plan-bilocale-5.jpg';
 import planTrilocale4 from '../assets/images/plan-trilocale-4.jpg';
 import planTrilocale5 from '../assets/images/plan-trilocale-5.jpg';
-import bilocale24_1 from '../assets/images/apartment-bilocale-2-4.jpg';
-import bilocale24_2 from '../assets/images/apartment-bilocale-2-4-2.jpg';
-import bilocale24_3 from '../assets/images/apartment-bilocale-2-4-3.jpg';
-import bilocale24_4 from '../assets/images/apartment-bilocale-2-4-4.jpg';
-import bilocale24_5 from '../assets/images/apartment-bilocale-2-4-5.jpg';
-import bilocale24_6 from '../assets/images/apartment-bilocale-2-4-6.jpg';
-import bilocale24_7 from '../assets/images/apartment-bilocale-2-4-7.jpg';
-import bilocale24_8 from '../assets/images/apartment-bilocale-2-4-8.jpg';
-import bilocale5_1 from '../assets/images/bilo5/bilo5_0.jpg';
-import bilocale5_2 from '../assets/images/bilo5/bilo5_1.jpeg';
-import bilocale5_3 from '../assets/images/bilo5/bilo5_2.jpeg';
-import bilocale5_4 from '../assets/images/bilo5/bilo5_3.jpeg';
-import bilocale5_5 from '../assets/images/bilo5/bilo5_4.jpeg';
-import bilocale5_6 from '../assets/images/bilo5/bilo5_5.jpg';
-import bilocale5_7 from '../assets/images/bilo5/bilo5_6.jpeg';
-import trilocale4_1 from '../assets/images/apartment-trilocale-4.jpg';
-import trilocale4_2 from '../assets/images/apartment-trilocale-4-2.jpg';
-import trilocale4_3 from '../assets/images/apartment-trilocale-4-3.jpg';
-import trilocale4_4 from '../assets/images/apartment-trilocale-4-4.jpg';
-import trilocale4_5 from '../assets/images/apartment-trilocale-4-5.jpg';
-import trilocale4_6 from '../assets/images/apartment-trilocale-4-6.jpg';
-import trilocale4_7 from '../assets/images/apartment-trilocale-4-7.jpg';
-import trilocale4_8 from '../assets/images/apartment-trilocale-4-8.jpg';
-import trilocale5_1 from '../assets/images/trilo5/trilo5_1.jpeg';
-import trilocale5_2 from '../assets/images/trilo5/trilo5_2.jpeg';
-import trilocale5_3 from '../assets/images/trilo5/trilo5_3.jpeg';
-import trilocale5_4 from '../assets/images/trilo5/trilo5_4.jpeg';
-import trilocale5_5 from '../assets/images/trilo5/trilo5_5.jpeg';
-import trilocale5_6 from '../assets/images/trilo5/trilo5_6.jpg';
-import trilocale5_7 from '../assets/images/trilo5/trilo5_7.jpeg';
-import trilocale5_8 from '../assets/images/trilo5/trilo5_8.jpeg';
+import {
+	bilocale24Photos,
+	bilocale5Photos,
+	trilocale4Photos,
+	trilocale5Photos,
+} from '../data/photos';
 
 function buildGallery(title: string, images: ImageMetadata[], plan: ImageMetadata) {
 	return [
@@ -68,54 +43,42 @@ function buildGallery(title: string, images: ImageMetadata[], plan: ImageMetadat
 	];
 }
 
+// buildGallery appends the floor plan, so the viewer holds one more
+// item than there are photos.
+const galleryNote = (photos: ImageMetadata[]) => `${photos.length + 1} foto`;
+
 const apartments = [
 	{
 		title: 'Bilocale 2-4 persone',
 		rooms: ['Veranda', 'Soggiorno con angolo cottura e divano letto (due letti singoli)', 'Camera matrimoniale', 'Bagno'],
-		photoNote: '9 foto',
+		photoNote: galleryNote(bilocale24Photos),
 		planIcon: planBilocale24,
 		planIconAlt: 'Planimetria Bilocale 2-4 persone',
-		gallery: buildGallery(
-			'Bilocale 2-4 persone',
-			[bilocale24_1, bilocale24_2, bilocale24_3, bilocale24_4, bilocale24_5, bilocale24_6, bilocale24_7, bilocale24_8],
-			planBilocale24,
-		),
+		gallery: buildGallery('Bilocale 2-4 persone', bilocale24Photos, planBilocale24),
 	},
 	{
 		title: 'Bilocale 5 persone',
 		rooms: ['Veranda', 'Soggiorno con angolo cottura e divano letto (due letti singoli)', 'Camera con letto matrimoniale e singolo', 'Bagno'],
-		photoNote: '8 foto',
+		photoNote: galleryNote(bilocale5Photos),
 		planIcon: planBilocale5,
 		planIconAlt: 'Planimetria Bilocale 5 persone',
-		gallery: buildGallery(
-			'Bilocale 5 persone',
-			[bilocale5_1, bilocale5_2, bilocale5_3, bilocale5_4, bilocale5_5, bilocale5_6, bilocale5_7],
-			planBilocale5,
-		),
+		gallery: buildGallery('Bilocale 5 persone', bilocale5Photos, planBilocale5),
 	},
 	{
 		title: 'Trilocale 4 persone',
 		rooms: ['Veranda', 'Soggiorno con angolo cottura', 'Camera matrimoniale', 'Camera con due letti singoli', 'Bagno'],
-		photoNote: '9 foto',
+		photoNote: galleryNote(trilocale4Photos),
 		planIcon: planTrilocale4,
 		planIconAlt: 'Planimetria Trilocale 4 persone',
-		gallery: buildGallery(
-			'Trilocale 4 persone',
-			[trilocale4_1, trilocale4_2, trilocale4_3, trilocale4_4, trilocale4_5, trilocale4_6, trilocale4_7, trilocale4_8],
-			planTrilocale4,
-		),
+		gallery: buildGallery('Trilocale 4 persone', trilocale4Photos, planTrilocale4),
 	},
 	{
 		title: 'Trilocale 5 persone',
 		rooms: ['Veranda', 'Soggiorno con angolo cottura', 'Camera matrimoniale', 'Camera con letto singolo e divano letto (due letti singoli)', 'Bagno'],
-		photoNote: '9 foto',
+		photoNote: galleryNote(trilocale5Photos),
 		planIcon: planTrilocale5,
 		planIconAlt: 'Planimetria Trilocale 5 persone',
-		gallery: buildGallery(
-			'Trilocale 5 persone',
-			[trilocale5_1, trilocale5_2, trilocale5_3, trilocale5_4, trilocale5_5, trilocale5_6, trilocale5_7, trilocale5_8],
-			planTrilocale5,
-		),
+		gallery: buildGallery('Trilocale 5 persone', trilocale5Photos, planTrilocale5),
 	},
 ];
 
