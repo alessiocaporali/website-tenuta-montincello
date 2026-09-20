@@ -15,7 +15,16 @@ const { eyebrow, title, subtitle, ctaPrimary, ctaSecondary, imageAlt } = Astro.p
 ---
 
 <section class="hero">
-	<Image src={heroImage} alt={imageAlt} width={1600} height={900} class="hero-image" priority />
+	<Image
+		src={heroImage}
+		alt={imageAlt}
+		width={1600}
+		height={900}
+		widths={[640, 960, 1280, 1600, 2000]}
+		sizes="100vw"
+		class="hero-image"
+		priority
+	/>
 	<div class="hero-overlay"></div>
 	<div class="container hero-content">
 		<span class="eyebrow eyebrow-light">{eyebrow}</span>
