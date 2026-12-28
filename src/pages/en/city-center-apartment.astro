@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PriceTable from '../../components/content/PriceTable.astro';
 import PhotoViewer from '../../components/content/PhotoViewer.astro';
 import ContactInfo from '../../components/landing/ContactInfo.astro';
+import mappaPaese from '../../assets/images/mappa-paese.png';
 import inPaese1 from '../../assets/images/in_paese/1_orig.jpeg';
 import inPaese2 from '../../assets/images/in_paese/2_orig.jpeg';
 import inPaese3 from '../../assets/images/in_paese/3_orig.jpeg';
@@ -139,11 +140,9 @@ const rows = [
 		title="Contact"
 		addressLabel="Address"
 		addressText="Via Giacomo Leopardi 10, Vieste (FG)"
-		mapEmbedTitle="Map of the City Center Apartment"
-		mapLoadLabel="Show the map"
-		mapNotice="Loading the map sets Google Maps cookies."
-		lat={41.8816918}
-		lng={16.1713}
+		mapImage={mappaPaese}
+		mapAlt="Map of the City Center Apartment, at Via Giacomo Leopardi 10 in Vieste"
+		mapOpenLabel="Open in Google Maps"
 		mapUrl="https://www.google.com/maps/place/T.M.+in+Paese/@41.8816958,16.1687251,17z/data=!4m6!3m5!1s0x1337c941088f153b:0x7407b2ba7eafc205!8m2!3d41.8816918!4d16.1713!16s%2Fg%2F11z7g_pzl7!5m1!1e2?entry=ttu"
 	/>
 </BaseLayout>

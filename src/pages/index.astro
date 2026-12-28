@@ -8,6 +8,7 @@ import HolidayHomesOverview from '../components/landing/HolidayHomesOverview.ast
 import PriceSection from '../components/landing/PriceSection.astro';
 import ServicesOffered from '../components/landing/ServicesOffered.astro';
 import ContactInfo from '../components/landing/ContactInfo.astro';
+import mappaTenuta from '../assets/images/mappa-tenuta.png';
 import welcome1 from '../assets/images/welcome-1.jpg';
 import welcome2 from '../assets/images/welcome2_new.jpeg';
 import welcome3 from '../assets/images/welcome3_new.jpg';
@@ -107,6 +108,7 @@ const priceRows = [
 		title={`La tua vacanza a Vieste,\nnel cuore del Gargano!`}
 		subtitle="Villette immerse in un uliveto di 4.000 mq, a due passi dal mare e dal Parco Nazionale del Gargano."
 		ctaPrimary={{ href: '#case-vacanza', label: 'Scopri le Case Vacanza' }}
+		ctaTown={{ href: '/appartamento-in-centro-paese', label: 'Appartamento in Paese' }}
 		ctaSecondary={{ href: '#contact', label: 'Richiedi Informazioni' }}
 		imageAlt="Uliveto della Tenuta Montincello a Vieste"
 	/>
@@ -214,7 +216,8 @@ const priceRows = [
 		eyebrow="Dove siamo"
 		title="Contatti"
 		addressLabel=""
-		mapEmbedTitle="Mappa della Tenuta Montincello"
+		mapImage={mappaTenuta}
+		mapAlt="Mappa della Tenuta Montincello, vicino alla Baia di Scialmarino a Vieste"
 		mapUrl="https://www.google.com/maps/place/Tenuta+Montincello/@41.9084405,16.1097578,17z/data=!4m24!1m12!3m11!1s0x1337c8141669d605:0x7cf28d14d9661ac4!2sTenuta+Montincello!5m4!1s2026-10-30!2i3!4m1!1i2!8m2!3d41.9084365!4d16.1123327!16s%2Fg%2F1td8n18m!3m10!1s0x1337c8141669d605:0x7cf28d14d9661ac4!5m4!1s2026-10-30!2i3!4m1!1i2!8m2!3d41.9084365!4d16.1123327!16s%2Fg%2F1td8n18m!5m1!1e2?entry=ttu&g_ep=EgoyMDI2MDgwNS4xIKXMDSoASAFQAw%3D%3D"
 	/>
 </BaseLayout>

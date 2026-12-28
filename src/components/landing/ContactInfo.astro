@@ -1,15 +1,15 @@
 ---
+import { Image } from 'astro:assets';
+
 interface Props {
 	eyebrow: string;
 	title: string;
 	addressLabel: string;
 	addressText?: string;
 	mapUrl: string;
-	mapEmbedTitle: string;
-	mapLoadLabel?: string;
-	mapNotice?: string;
-	lat?: number;
-	lng?: number;
+	mapImage: ImageMetadata;
+	mapAlt: string;
+	mapOpenLabel?: string;
 	phone?: string;
 	phoneHref?: string;
 	email?: string;
@@ -21,17 +21,13 @@ const {
 	addressLabel,
 	addressText = 'Contrada Montincello 20A, 71019, Vieste (FG)',
 	mapUrl,
-	mapEmbedTitle,
-	mapLoadLabel = 'Mostra la mappa',
-	mapNotice = 'Caricando la mappa accetti i cookie di Google Maps.',
-	lat = 41.9084365,
-	lng = 16.1123327,
+	mapImage,
+	mapAlt,
+	mapOpenLabel = 'Apri in Google Maps',
 	phone = '+39 347 509 7773',
 	phoneHref = 'tel:+393475097773',
 	email = 'tenumont@gmail.com',
 } = Astro.props;
-
-const mapEmbedSrc = `https://www.google.com/maps?q=${lat},${lng}&z=16&output=embed`;
 
 const icons = {
 	phone: '<path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2C9.5 21 3 14.5 3 6a2 2 0 0 1 1-2Z"/>',
@@ -47,12 +43,12 @@ const icons = {
 	</div>
 
 	<div class="container contact-grid">
-		<div class="map-embed" data-map-embed data-map-src={mapEmbedSrc} data-map-title={mapEmbedTitle}>
-			<button type="button" class="map-placeholder" data-map-load>
-				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" set:html={icons.pin} />
-				<span class="map-load-label">{mapLoadLabel}</span>
-				<span class="map-notice">{mapNotice}</span>
-			</button>
+		<div class="map">
+			<a href={mapUrl} target="_blank" rel="noreferrer" class="map-link">
+				<Image src={mapImage} alt={mapAlt} width={800} height={600} widths={[480, 800, 1200, 1600]} sizes="(max-width: 700px) 100vw, 520px" />
+				<span class="map-open">{mapOpenLabel}</span>
+			</a>
+			<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" class="map-credit">© OpenStreetMap contributors</a>
 		</div>
 
 		<div class="contact-details">
@@ -67,7 +63,7 @@ const icons = {
 			<p class="contact-row">
 				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={icons.pin} />
 				<span>
-					{addressLabel}
+					{addressLabel && `${addressLabel}: `}
 					<a href={mapUrl} target="_blank" rel="noreferrer">{addressText}</a>
 				</span>
 			</p>
@@ -84,57 +80,48 @@ const icons = {
 		margin-top: 2.5em;
 	}
 
-	.map-embed {
-		aspect-ratio: 4 / 3;
+	.map {
+		position: relative;
 		border: 1px solid var(--color-border-bg);
 		border-radius: var(--border-radius);
 		overflow: hidden;
 	}
 
-	.map-embed iframe {
-		width: 100%;
-		height: 100%;
-		border: 0;
+	.map-link {
 		display: block;
 	}
 
-	.map-placeholder {
+	.map-link img {
 		width: 100%;
-		height: 100%;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: 0.6em;
-		padding: 1.5em;
-		background: var(--color-panel);
-		border: 0;
-		cursor: pointer;
-		font: inherit;
-		color: var(--color-fg-bold);
-		text-align: center;
+		height: auto;
 	}
 
-	.map-placeholder:hover,
-	.map-placeholder:focus-visible {
-		background: var(--color-border-bg);
+	.map-open,
+	.map-credit {
+		position: absolute;
+		bottom: 0.6em;
+		background: var(--color-bg-transparent);
+		border-radius: 6px;
 	}
 
-	.map-placeholder svg {
-		width: 2.4em;
-		height: 2.4em;
-		color: var(--color-accent-olive-dark);
-	}
-
-	.map-load-label {
+	.map-open {
+		left: 0.6em;
+		padding: 0.35em 0.8em;
+		font-size: 0.9em;
 		font-weight: 600;
-		text-decoration: underline;
+		color: var(--color-fg-bold);
 	}
 
-	.map-notice {
-		font-size: 0.85em;
-		opacity: 0.75;
-		max-width: 28ch;
+	.map-link:hover .map-open,
+	.map-link:focus-visible .map-open {
+		background: var(--color-panel-sea);
+	}
+
+	.map-credit {
+		right: 0.8em;
+		padding: 0.2em 0.6em;
+		font-size: 0.7em;
+		color: var(--color-fg);
 	}
 
 	.contact-details {
@@ -167,19 +154,3 @@ const icons = {
 		}
 	}
 </style>
-
-<script>
-	document.querySelectorAll('[data-map-load]').forEach((button) => {
-		button.addEventListener('click', () => {
-			const wrap = button.closest('[data-map-embed]');
-			if (!(wrap instanceof HTMLElement)) return;
-
-			const iframe = document.createElement('iframe');
-			iframe.src = wrap.dataset.mapSrc ?? '';
-			iframe.title = wrap.dataset.mapTitle ?? '';
-			iframe.loading = 'lazy';
-			iframe.referrerPolicy = 'no-referrer-when-downgrade';
-			wrap.replaceChildren(iframe);
-		});
-	});
-</script>

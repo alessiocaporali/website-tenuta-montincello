@@ -7,11 +7,12 @@ interface Props {
 	title: string;
 	subtitle: string;
 	ctaPrimary: { href: string; label: string };
+	ctaTown: { href: string; label: string };
 	ctaSecondary: { href: string; label: string };
 	imageAlt: string;
 }
 
-const { eyebrow, title, subtitle, ctaPrimary, ctaSecondary, imageAlt } = Astro.props;
+const { eyebrow, title, subtitle, ctaPrimary, ctaTown, ctaSecondary, imageAlt } = Astro.props;
 ---
 
 <section class="hero">
@@ -32,6 +33,7 @@ const { eyebrow, title, subtitle, ctaPrimary, ctaSecondary, imageAlt } = Astro.p
 		<p class="subtitle">{subtitle}</p>
 		<div class="cta-group">
 			<a href={ctaPrimary.href} class="btn btn-primary">{ctaPrimary.label}</a>
+			<a href={ctaTown.href} class="btn btn-secondary btn-on-image">{ctaTown.label}</a>
 			<a href={ctaSecondary.href} class="btn btn-secondary btn-on-image">{ctaSecondary.label}</a>
 		</div>
 	</div>
@@ -112,6 +114,14 @@ const { eyebrow, title, subtitle, ctaPrimary, ctaSecondary, imageAlt } = Astro.p
 		background: var(--color-panel-sea);
 		border-color: var(--color-panel-sea);
 		color: var(--color-fg-bold);
+	}
+
+	/* Let the three buttons sit on one line, wider than the text column. */
+	@media (min-width: 900px) {
+		.cta-group {
+			margin-left: -8em;
+			margin-right: -8em;
+		}
 	}
 
 	@media (max-width: 640px) {
