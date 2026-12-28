@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PriceTable from '../../components/content/PriceTable.astro';
 import PhotoViewer from '../../components/content/PhotoViewer.astro';
 import ContactInfo from '../../components/landing/ContactInfo.astro';
+import { townApartmentSchema } from '../../data/townApartment';
 import mappaPaese from '../../assets/images/mappa-paese.png';
 import inPaese1 from '../../assets/images/in_paese/1_orig.jpeg';
 import inPaese2 from '../../assets/images/in_paese/2_orig.jpeg';
@@ -57,10 +58,12 @@ const rows = [
 ---
 
 <BaseLayout
-	title="City Center Apartment"
-	description="Apartment for rent in the historic centre of Vieste, 500 metres from the Enrico Mattei and Europa seafronts."
+	title="T.M. in Paese · Apartment in Vieste"
+	description="Tenuta Montincello in Town (T.M. in Paese): apartment for rent in the historic centre of Vieste, 500 metres from the Enrico Mattei and Europa seafronts."
 	currentPage="appartamento-in-centro-paese"
 >
+	<script type="application/ld+json" slot="head" set:html={JSON.stringify(townApartmentSchema)} is:inline />
+
 	<section class="page-header">
 		<Image src={inPaese2} alt="Sea and beach view of Vieste at sunset" width={1600} height={900} class="page-header-image" priority />
 		<div class="page-header-overlay"></div>
@@ -82,9 +85,10 @@ const rows = [
 			</div>
 			<div class="apartment-text">
 				<p class="text-justify">
-					A convenient apartment at Via Giacomo Leopardi 10, in the heart of Vieste, just 500
-					metres from both the Enrico Mattei seafront and the Europa seafront: ideal for guests
-					who prefer to explore the historic centre, shops and town beaches on foot.
+					<strong>Tenuta Montincello in Town</strong> (<strong>T.M. in Paese</strong>) is a convenient
+					apartment at Via Giacomo Leopardi 10, in the heart of Vieste, just 500 metres from both
+					the Enrico Mattei seafront and the Europa seafront: ideal for guests who prefer to explore
+					the historic centre, shops and town beaches on foot.
 				</p>
 
 				<ul class="quick-facts">

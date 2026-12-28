@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PriceTable from '../components/content/PriceTable.astro';
 import PhotoViewer from '../components/content/PhotoViewer.astro';
 import ContactInfo from '../components/landing/ContactInfo.astro';
+import { townApartmentSchema } from '../data/townApartment';
 import mappaPaese from '../assets/images/mappa-paese.png';
 import inPaese1 from '../assets/images/in_paese/1_orig.jpeg';
 import inPaese2 from '../assets/images/in_paese/2_orig.jpeg';
@@ -57,10 +58,12 @@ const rows = [
 ---
 
 <BaseLayout
-	title="Appartamento in Centro Paese"
-	description="Appartamento in affitto nel centro storico di Vieste, a 500 metri dai lungomari Enrico Mattei ed Europa."
+	title="T.M. in Paese · Appartamento a Vieste"
+	description="Tenuta Montincello in Paese (T.M. in Paese): appartamento in affitto nel centro storico di Vieste, a 500 metri dai lungomari Enrico Mattei ed Europa."
 	currentPage="appartamento-in-centro-paese"
 >
+	<script type="application/ld+json" slot="head" set:html={JSON.stringify(townApartmentSchema)} is:inline />
+
 	<section class="page-header">
 		<Image src={inPaese2} alt="Vista sul mare e sulla spiaggia di Vieste al tramonto" width={1600} height={900} class="page-header-image" priority />
 		<div class="page-header-overlay"></div>
@@ -82,9 +85,10 @@ const rows = [
 			</div>
 			<div class="apartment-text">
 				<p class="text-justify">
-					Un comodo appartamento in Via Giacomo Leopardi 10, nel cuore di Vieste, a soli 500 metri
-					sia dal lungomare Enrico Mattei sia dal lungomare Europa: la soluzione ideale per chi
-					preferisce muoversi a piedi tra il centro storico, i negozi e le spiagge cittadine.
+					<strong>Tenuta Montincello in Paese</strong> (<strong>T.M. in Paese</strong>) è un comodo
+					appartamento in Via Giacomo Leopardi 10, nel cuore di Vieste, a soli 500 metri sia dal
+					lungomare Enrico Mattei sia dal lungomare Europa: la soluzione ideale per chi preferisce
+					muoversi a piedi tra il centro storico, i negozi e le spiagge cittadine.
 				</p>
 
 				<ul class="quick-facts">
