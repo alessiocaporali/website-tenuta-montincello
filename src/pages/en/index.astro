@@ -83,17 +83,17 @@ const apartments = [
 ];
 
 const priceRows = [
-	{ period: 'until 12/06', prices: [250, 300, 350, 400, 400, 450] },
-	{ period: '13/06 – 26/06', prices: [300, 350, 400, 450, 450, 500] },
-	{ period: '27/06 – 10/07', prices: [350, 400, 450, 500, 500, 550] },
-	{ period: '11/07 – 24/07', prices: [400, 450, 500, 550, 550, 600] },
-	{ period: '25/07 – 31/07', prices: [500, 550, 600, 650, 650, 700] },
-	{ period: '01/08 – 07/08', prices: [700, 750, 800, 850, 850, 900] },
-	{ period: '08/08 – 21/08', prices: [800, 850, 900, 950, 950, 1000] },
-	{ period: '22/08 – 28/08', prices: [700, 750, 800, 850, 850, 900] },
-	{ period: '29/08 – 04/09', prices: [400, 450, 500, 550, 550, 600] },
-	{ period: '05/09 – 11/09', prices: [300, 350, 400, 450, 450, 500] },
-	{ period: '12/09 - 26/09', prices: [250, 300, 350, 400, 400, 450] },
+	{ period: 'until 11/06', prices: [250, 300, 350, 400, 400, 450] },
+	{ period: '12/06 – 25/06', prices: [300, 350, 400, 450, 450, 500] },
+	{ period: '26/06 – 09/07', prices: [350, 400, 450, 500, 500, 550] },
+	{ period: '10/07 – 23/07', prices: [400, 450, 500, 550, 550, 600] },
+	{ period: '24/07 – 30/07', prices: [500, 550, 600, 650, 650, 700] },
+	{ period: '31/07 – 06/08', prices: [700, 750, 800, 850, 850, 900] },
+	{ period: '07/08 – 20/08', prices: [800, 850, 900, 950, 950, 1000] },
+	{ period: '21/08 – 27/08', prices: [700, 750, 800, 850, 850, 900] },
+	{ period: '28/08 – 03/09', prices: [400, 450, 500, 550, 550, 600] },
+	{ period: '04/09 – 10/09', prices: [300, 350, 400, 450, 450, 500] },
+	{ period: '11/09 – 24/09', prices: [250, 300, 350, 400, 400, 450] },
 ];
 ---
 
@@ -184,7 +184,7 @@ const priceRows = [
 	<PriceSection
 		eyebrow="Rates"
 		title="Price List"
-		intro="Weekly prices in euros. They include utilities (water, electricity, gas), a parking space and use of the kitchenette."
+		intro="Weekly prices for 2027 in euros, Saturday to Saturday. They include utilities (water, electricity, gas), a parking space and use of the kitchenette."
 		periodLabel="Period"
 		columns={['2-room 2p', '2-room 3p', '2-room 4p', '2-room 5p', '3-room 4p', '3-room 5p']}
 		rows={priceRows}
