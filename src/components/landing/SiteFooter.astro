@@ -1,5 +1,8 @@
 ---
 import { getLangFromUrl, useTranslations, useRoutes } from '../../i18n/ui';
+import badgeLovelyitalia from '../../assets/images/badges/lovelyitalia.png';
+import badgeBedAndBreakfast from '../../assets/images/badges/bed-and-breakfast.png';
+import badgeUltimissimominuto from '../../assets/images/badges/ultimissimominuto.gif';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -43,7 +46,7 @@ const navItems = [
 		<div class="footer-widgets">
 			<a href="https://www.lovelyitalia.it/" target="_blank" rel="nofollow noopener">
 				<img
-					src="https://www.lovelyitalia.com/grafica/banner/siamosu234x60white.png"
+					src={badgeLovelyitalia.src}
 					width="234"
 					height="60"
 					loading="lazy"
@@ -52,7 +55,7 @@ const navItems = [
 			</a>
 			<a href="https://www.bed-and-breakfast.it" target="_blank" rel="nofollow noopener">
 				<img
-					src="https://www.bed-and-breakfast.it/img/widget/siamo_su_200x59.png"
+					src={badgeBedAndBreakfast.src}
 					width="200"
 					height="59"
 					loading="lazy"
@@ -61,7 +64,7 @@ const navItems = [
 			</a>
 			<a href="https://www.ultimissimominuto.com/" target="_blank" rel="nofollow noopener">
 				<img
-					src="https://www.ultimissimominuto.com/grafica/banner/ul180x30.gif"
+					src={badgeUltimissimominuto.src}
 					width="180"
 					height="30"
 					loading="lazy"
